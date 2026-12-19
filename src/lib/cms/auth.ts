@@ -2,6 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const DEFAULT_SYNCORA_API_KEY = "syncora_finedge_live_key_2026";
 
+export const CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, PATCH, POST, OPTIONS",
+  "Access-Control-Allow-Headers":
+    "Content-Type, x-api-key, Authorization, x-syncora-actor",
+};
+
+export function corsOptionsResponse(): NextResponse {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
 export function getExpectedApiKey(): string {
   return process.env.SYNCORA_API_KEY || DEFAULT_SYNCORA_API_KEY;
 }

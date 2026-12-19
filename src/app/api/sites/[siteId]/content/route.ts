@@ -4,9 +4,18 @@ import {
   getPublishedContent,
   patchSiteContent,
 } from "@/lib/cms/store";
-import { validateSiteId, verifySyncoraAuth } from "@/lib/cms/auth";
+import {
+  CORS_HEADERS,
+  corsOptionsResponse,
+  validateSiteId,
+  verifySyncoraAuth,
+} from "@/lib/cms/auth";
 
 type RouteContext = { params: Promise<{ siteId: string }> };
+
+export async function OPTIONS() {
+  return corsOptionsResponse();
+}
 
 export async function GET(request: NextRequest, context: RouteContext) {
   const { siteId } = await context.params;
@@ -26,7 +35,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
         isPreview: active.isPreview,
         content: active.content,
       },
-      { headers: { "Cache-Control": "no-store, max-age=0" } }
+      { headers: { ...CORS_HEADERS, "Cache-Control": "no-store, max-age=0" } }
     );
   }
 
@@ -40,7 +49,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
       isPreview: false,
       content: published.content,
     },
-    { headers: { "Cache-Control": "no-store, max-age=0" } }
+    { headers: { ...CORS_HEADERS, "Cache-Control": "no-store, max-age=0" } }
   );
 }
 
@@ -113,14 +122,17 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     );
   }
 
-  return NextResponse.json({
-    ok: true,
-    siteId,
-    mode: result.mode,
-    version: result.version,
-    versionId: result.versionId,
-    updatedAt: result.updatedAt,
-    changedPaths: result.changedPaths,
-    content: result.content,
-  });
+  return NextResponse.json(
+    {
+      ok: true,
+      siteId,
+      mode: result.mode,
+      version: result.version,
+      versionId: result.versionId,
+      updatedAt: result.updatedAt,
+      changedPaths: result.changedPaths,
+      content: result.content,
+    },
+    { headers: CORS_HEADERS }
+  );
 }

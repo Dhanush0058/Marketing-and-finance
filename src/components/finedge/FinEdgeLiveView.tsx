@@ -87,6 +87,14 @@ export function FinEdgeLiveView({
       };
     }
 
+    let eventSource: EventSource | null = null;
+    if (typeof EventSource !== "undefined") {
+      eventSource = new EventSource("/api/sites/finedge/events");
+      eventSource.addEventListener("update", () => {
+        checkForUpdates();
+      });
+    }
+
     return () => {
       active = false;
       clearInterval(interval);
@@ -94,6 +102,7 @@ export function FinEdgeLiveView({
       window.removeEventListener("focus", checkForUpdates);
       document.removeEventListener("visibilitychange", checkForUpdates);
       channel?.close();
+      eventSource?.close();
     };
   }, [isPreview]);
 

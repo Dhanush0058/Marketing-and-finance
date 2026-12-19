@@ -8,6 +8,7 @@ import {
   siteContentSchema,
 } from "./schema";
 import { DEFAULT_FINEDGE_CONTENT } from "./default-content";
+import { emitCmsUpdate } from "./events";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_FILE = path.join(DATA_DIR, "finedge-cms.json");
@@ -273,6 +274,14 @@ export async function patchSiteContent(
   state.history = [entry, ...state.history].slice(0, MAX_HISTORY_ENTRIES);
   await writeStoreFile(state);
 
+  if (mode === "publish") {
+    emitCmsUpdate({
+      siteId: "finedge",
+      version: nextVersion,
+      updatedAt: now,
+    });
+  }
+
   return {
     ok: true,
     mode,
@@ -325,6 +334,12 @@ export async function publishPreviewContent(actor = "syncora-api"): Promise<{
   state.previewUpdatedAt = null;
   state.history = [entry, ...state.history].slice(0, MAX_HISTORY_ENTRIES);
   await writeStoreFile(state);
+
+  emitCmsUpdate({
+    siteId: "finedge",
+    version: nextVersion,
+    updatedAt: now,
+  });
 
   return {
     ok: true,
@@ -411,6 +426,12 @@ export async function rollbackSiteContent(
     MAX_HISTORY_ENTRIES
   );
   await writeStoreFile(state);
+
+  emitCmsUpdate({
+    siteId: "finedge",
+    version: nextVersion,
+    updatedAt: now,
+  });
 
   return {
     ok: true,
