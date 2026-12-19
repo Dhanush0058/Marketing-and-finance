@@ -23,7 +23,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   const auth = verifySyncoraAuth(request);
   if (!auth.authorized) return auth.response!;
 
-  const result = getManage(siteId);
+  const result = await getManage(siteId);
   if (!result) return jsonResponse({ error: `Site '${siteId}' not found.` }, 404);
   return jsonResponse(result);
 }

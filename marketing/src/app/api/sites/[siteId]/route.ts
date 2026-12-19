@@ -27,7 +27,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
     const auth = verifySyncoraAuth(request);
     if (!auth.authorized) return auth.response!;
   }
-  const result = getPublicContent(siteId, preview);
+  const result = await getPublicContent(siteId, preview);
   if (!result) return jsonResponse({ error: `Site '${siteId}' not found.` }, 404);
   return jsonResponse(result);
 }
@@ -64,7 +64,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     return jsonResponse({ error: "mode must be 'publish' or 'draft'." }, 400);
   }
 
-  const res = applyPatch(siteId, patch, {
+  const res = await applyPatch(siteId, patch, {
     mode: modeRaw,
     actor: String(obj.actor ?? auth.actor),
     note: String(obj.note ?? obj.changeNote ?? ""),

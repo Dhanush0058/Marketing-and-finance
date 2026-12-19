@@ -21,7 +21,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   let keepAlive: ReturnType<typeof setInterval> | null = null;
 
   const stream = new ReadableStream({
-    start(controller) {
+    async start(controller) {
       const send = (payload: unknown) => {
         try {
           controller.enqueue(encoder.encode(`data: ${JSON.stringify(payload)}\n\n`));
@@ -30,7 +30,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
         }
       };
 
-      const meta = getMeta(siteId);
+      const meta = await getMeta(siteId);
       send({
         type: "connected",
         siteId,

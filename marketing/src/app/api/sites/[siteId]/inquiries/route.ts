@@ -23,7 +23,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   const auth = verifySyncoraAuth(request);
   if (!auth.authorized) return auth.response!;
 
-  const result = listInquiries(siteId);
+  const result = await listInquiries(siteId);
   if (!result) return jsonResponse({ error: `Site '${siteId}' not found.` }, 404);
   return jsonResponse(result);
 }
@@ -40,6 +40,6 @@ export async function POST(request: NextRequest, context: RouteContext) {
     return jsonResponse({ error: "Invalid JSON request body." }, 400);
   }
 
-  const res = addInquiry(siteId, body);
+  const res = await addInquiry(siteId, body);
   return jsonResponse(res.body, res.status);
 }

@@ -16,6 +16,6 @@ export async function GET(request: NextRequest) {
     const auth = verifySyncoraAuth(request);
     if (!auth.authorized) return auth.response!;
   }
-  const data = getPublicContent(DEFAULT_SITE_ID, preview);
+  const data = await getPublicContent(DEFAULT_SITE_ID, preview);
   return jsonResponse(data);
 }

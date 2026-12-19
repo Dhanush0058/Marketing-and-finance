@@ -37,7 +37,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
       ? Number(body.version)
       : undefined;
 
-  const res = rollbackSite(siteId, {
+  const res = await rollbackSite(siteId, {
     historyId: typeof body.historyId === "string" ? body.historyId : undefined,
     version: versionNum,
     actor: String(body.actor ?? auth.actor),

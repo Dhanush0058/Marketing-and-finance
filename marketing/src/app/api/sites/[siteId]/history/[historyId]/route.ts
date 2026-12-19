@@ -23,7 +23,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   const auth = verifySyncoraAuth(request);
   if (!auth.authorized) return auth.response!;
 
-  const entry = getHistoryEntry(siteId, historyId);
+  const entry = await getHistoryEntry(siteId, historyId);
   if (!entry) return jsonResponse({ error: "History entry not found." }, 404);
   return jsonResponse(entry);
 }

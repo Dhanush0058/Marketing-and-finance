@@ -19,7 +19,33 @@ const DATA_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), "growthx-data")
   : path.join(process.cwd(), "data");
 const STORE_FILE = path.join(DATA_DIR, "store.json");
+const REDIS_URL =
+  process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
+const REDIS_TOKEN =
+  process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
+const REDIS_KEY = "cms:growthx";
 const MAX_HISTORY_ENTRIES = 100;
+
+function hasRedis(): boolean {
+  return Boolean(REDIS_URL && REDIS_TOKEN);
+}
+
+async function redisCommand<T = unknown>(args: unknown[]): Promise<T | null> {
+  const res = await fetch(REDIS_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${REDIS_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(args),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error(`Redis REST error: HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as { result?: T };
+  return data.result ?? null;
+}
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const SAFE_HREF_RE = /^(#[A-Za-z0-9_-]*|\/[A-Za-z0-9_./-]*|https?:\/\/.+|mailto:.+|tel:.+)$/i;
@@ -414,12 +440,20 @@ function makeId(prefix: string): string {
   return `${prefix}-${crypto.randomBytes(4).toString("hex")}`;
 }
 
-function loadStore(): StoreSchema {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (fs.existsSync(STORE_FILE)) {
-    const raw = fs.readFileSync(STORE_FILE, "utf-8");
-    return JSON.parse(raw) as StoreSchema;
+async function loadStore(): Promise<StoreSchema> {
+  if (hasRedis()) {
+    const raw = await redisCommand<string>(["GET", REDIS_KEY]);
+    if (typeof raw === "string" && raw.length > 0) {
+      return JSON.parse(raw) as StoreSchema;
+    }
+  } else {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (fs.existsSync(STORE_FILE)) {
+      const raw = fs.readFileSync(STORE_FILE, "utf-8");
+      return JSON.parse(raw) as StoreSchema;
+    }
   }
+
   const seed = JSON.parse(fs.readFileSync(SEED_FILE, "utf-8")) as SiteContent;
   const now = utcNowIso();
   const initial: StoreSchema = {
@@ -448,11 +482,15 @@ function loadStore(): StoreSchema {
       },
     },
   };
-  saveStore(initial);
+  await saveStore(initial);
   return initial;
 }
 
-function saveStore(store: StoreSchema): void {
+async function saveStore(store: StoreSchema): Promise<void> {
+  if (hasRedis()) {
+    await redisCommand(["SET", REDIS_KEY, JSON.stringify(store)]);
+    return;
+  }
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const tmpFile = `${STORE_FILE}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(store, null, 2), "utf-8");
@@ -463,8 +501,8 @@ function getSite(store: StoreSchema, siteId: string): SiteRecord | null {
   return store.sites[siteId] || null;
 }
 
-export function getPublicContent(siteId: string, preview = false) {
-  const store = loadStore();
+export async function getPublicContent(siteId: string, preview = false) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return null;
   const isPreview = preview && site.draft !== null;
@@ -482,8 +520,8 @@ export function getPublicContent(siteId: string, preview = false) {
   };
 }
 
-export function getMeta(siteId: string) {
-  const store = loadStore();
+export async function getMeta(siteId: string) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return null;
   return {
@@ -496,8 +534,8 @@ export function getMeta(siteId: string) {
   };
 }
 
-export function getManage(siteId: string) {
-  const store = loadStore();
+export async function getManage(siteId: string) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return null;
   return {
@@ -514,7 +552,7 @@ export function getManage(siteId: string) {
   };
 }
 
-export function applyPatch(
+export async function applyPatch(
   siteId: string,
   patch: Record<string, unknown>,
   options: {
@@ -523,12 +561,12 @@ export function applyPatch(
     note?: string;
     mergeArraysById?: boolean;
   } = {}
-): { status: number; body: Record<string, unknown> } {
+): Promise<{ status: number; body: Record<string, unknown> }> {
   const mode = options.mode === "draft" ? "draft" : "publish";
   const actor = String(options.actor || "syncora").slice(0, 80);
   const mergeArraysById = options.mergeArraysById !== false;
 
-  const store = loadStore();
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return { status: 404, body: { error: `Unknown siteId '${siteId}'.` } };
   if (!isPlainObject(patch) || Object.keys(patch).length === 0) {
@@ -551,7 +589,7 @@ export function applyPatch(
   if (mode === "draft") {
     site.draft = candidate as SiteContent;
     site.draftUpdatedAt = now;
-    saveStore(store);
+    await saveStore(store);
     broadcastSyncEvent({
       type: "draft_saved",
       siteId,
@@ -592,7 +630,7 @@ export function applyPatch(
   site.draftUpdatedAt = null;
   site.history.unshift(entry);
   site.history = site.history.slice(0, MAX_HISTORY_ENTRIES);
-  saveStore(store);
+  await saveStore(store);
 
   broadcastSyncEvent({
     type: "content_updated",
@@ -616,12 +654,12 @@ export function applyPatch(
   };
 }
 
-export function dryRunValidate(
+export async function dryRunValidate(
   siteId: string,
   patch: Record<string, unknown> | null,
   mergeArraysById = true
 ) {
-  const store = loadStore();
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return { status: 404, body: { error: `Unknown siteId '${siteId}'.` } };
   const base = !patch && site.draft ? site.draft : site.published;
@@ -634,8 +672,8 @@ export function dryRunValidate(
   };
 }
 
-export function publishDraft(siteId: string, actor = "syncora", note = "") {
-  const store = loadStore();
+export async function publishDraft(siteId: string, actor = "syncora", note = "") {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return { status: 404, body: { error: `Unknown siteId '${siteId}'.` } };
   if (!site.draft) {
@@ -669,7 +707,7 @@ export function publishDraft(siteId: string, actor = "syncora", note = "") {
   site.draftUpdatedAt = null;
   site.history.unshift(entry);
   site.history = site.history.slice(0, MAX_HISTORY_ENTRIES);
-  saveStore(store);
+  await saveStore(store);
 
   broadcastSyncEvent({
     type: "content_updated",
@@ -693,19 +731,19 @@ export function publishDraft(siteId: string, actor = "syncora", note = "") {
   };
 }
 
-export function discardDraft(siteId: string) {
-  const store = loadStore();
+export async function discardDraft(siteId: string) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return { status: 404, body: { error: `Unknown siteId '${siteId}'.` } };
   const hadDraft = site.draft !== null;
   site.draft = null;
   site.draftUpdatedAt = null;
-  saveStore(store);
+  await saveStore(store);
   return { status: 200, body: { status: "draft_discarded", siteId, hadDraft } };
 }
 
-export function getHistory(siteId: string, includeSnapshots = false) {
-  const store = loadStore();
+export async function getHistory(siteId: string, includeSnapshots = false) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return null;
   const history = site.history.map((entry) => {
@@ -736,19 +774,19 @@ export function getHistory(siteId: string, includeSnapshots = false) {
   };
 }
 
-export function getHistoryEntry(siteId: string, historyId: string) {
-  const store = loadStore();
+export async function getHistoryEntry(siteId: string, historyId: string) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return null;
   const entry = site.history.find((h) => h.id === historyId);
   return entry ? deepClone(entry) : null;
 }
 
-export function rollbackSite(
+export async function rollbackSite(
   siteId: string,
   options: { historyId?: string; version?: number; actor?: string; note?: string }
 ) {
-  const store = loadStore();
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return { status: 404, body: { error: `Unknown siteId '${siteId}'.` } };
 
@@ -795,7 +833,7 @@ export function rollbackSite(
   site.draftUpdatedAt = null;
   site.history.unshift(entry);
   site.history = site.history.slice(0, MAX_HISTORY_ENTRIES);
-  saveStore(store);
+  await saveStore(store);
 
   broadcastSyncEvent({
     type: "rollback",
@@ -818,8 +856,8 @@ export function rollbackSite(
   };
 }
 
-export function addInquiry(siteId: string, payload: Record<string, unknown>) {
-  const store = loadStore();
+export async function addInquiry(siteId: string, payload: Record<string, unknown>) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return { status: 404, body: { error: `Unknown siteId '${siteId}'.` } };
 
@@ -856,7 +894,7 @@ export function addInquiry(siteId: string, payload: Record<string, unknown>) {
   };
   site.inquiries.unshift(inquiry);
   site.inquiries = site.inquiries.slice(0, 200);
-  saveStore(store);
+  await saveStore(store);
 
   return {
     status: 201,
@@ -869,8 +907,8 @@ export function addInquiry(siteId: string, payload: Record<string, unknown>) {
   };
 }
 
-export function listInquiries(siteId: string) {
-  const store = loadStore();
+export async function listInquiries(siteId: string) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return null;
   return {
@@ -880,8 +918,8 @@ export function listInquiries(siteId: string) {
   };
 }
 
-export function listMarketingPlans(siteId: string) {
-  const store = loadStore();
+export async function listMarketingPlans(siteId: string) {
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return null;
   const section = site.published.marketingPlans || {
@@ -899,12 +937,12 @@ export function listMarketingPlans(siteId: string) {
   };
 }
 
-export function createMarketingPlan(
+export async function createMarketingPlan(
   siteId: string,
   payload: Record<string, unknown>,
   actor = "mobile-app"
 ) {
-  const store = loadStore();
+  const store = await loadStore();
   const site = getSite(store, siteId);
   if (!site) return { status: 404, body: { error: `Unknown siteId '${siteId}'.` } };
 

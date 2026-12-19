@@ -8,7 +8,7 @@ export async function OPTIONS() {
 }
 
 export async function GET() {
-  const meta = getMeta(DEFAULT_SITE_ID);
+  const meta = await getMeta(DEFAULT_SITE_ID);
   return jsonResponse({
     status: "ok",
     service: "growthx-syncora-api",

@@ -36,7 +36,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
     ? (body.updates as Record<string, unknown>)
     : Object.fromEntries(Object.entries(body).filter(([k]) => k !== "mergeArraysById"));
 
-  const res = dryRunValidate(
+  const res = await dryRunValidate(
     siteId,
     Object.keys(patch).length > 0 ? patch : null,
     body.mergeArraysById !== false

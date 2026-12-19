@@ -15,6 +15,6 @@ export async function POST(request: NextRequest) {
   } catch {
     return jsonResponse({ error: "Invalid JSON request body." }, 400);
   }
-  const res = addInquiry(DEFAULT_SITE_ID, body);
+  const res = await addInquiry(DEFAULT_SITE_ID, body);
   return jsonResponse(res.body, res.status);
 }

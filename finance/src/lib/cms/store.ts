@@ -15,7 +15,33 @@ const DATA_DIR = process.env.VERCEL
   ? path.join(os.tmpdir(), "finedge-data")
   : path.join(process.cwd(), "data");
 const STORE_FILE = path.join(DATA_DIR, "finedge-cms.json");
+const REDIS_URL =
+  process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "";
+const REDIS_TOKEN =
+  process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "";
+const REDIS_KEY = "cms:finedge";
 const MAX_HISTORY_ENTRIES = 50;
+
+function hasRedis(): boolean {
+  return Boolean(REDIS_URL && REDIS_TOKEN);
+}
+
+async function redisCommand<T = unknown>(args: unknown[]): Promise<T | null> {
+  const res = await fetch(REDIS_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${REDIS_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(args),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error(`Redis REST error: HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as { result?: T };
+  return data.result ?? null;
+}
 
 function createInitialState(): CmsStoreState {
   const now = new Date().toISOString();
@@ -43,6 +69,16 @@ function createInitialState(): CmsStoreState {
 }
 
 async function ensureStoreFile(): Promise<CmsStoreState> {
+  if (hasRedis()) {
+    const raw = await redisCommand<string>(["GET", REDIS_KEY]);
+    if (typeof raw === "string" && raw.length > 0) {
+      return JSON.parse(raw) as CmsStoreState;
+    }
+    const initial = createInitialState();
+    await redisCommand(["SET", REDIS_KEY, JSON.stringify(initial)]);
+    return initial;
+  }
+
   try {
     const raw = await fs.readFile(STORE_FILE, "utf-8");
     return JSON.parse(raw) as CmsStoreState;
@@ -55,6 +91,10 @@ async function ensureStoreFile(): Promise<CmsStoreState> {
 }
 
 async function writeStoreFile(state: CmsStoreState): Promise<void> {
+  if (hasRedis()) {
+    await redisCommand(["SET", REDIS_KEY, JSON.stringify(state)]);
+    return;
+  }
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(STORE_FILE, JSON.stringify(state, null, 2), "utf-8");
 }

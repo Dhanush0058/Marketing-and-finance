@@ -14,7 +14,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
   const { siteId } = await context.params;
   const siteErr = validateSiteId(siteId);
   if (siteErr) return siteErr;
-  const meta = getMeta(siteId);
+  const meta = await getMeta(siteId);
   if (!meta) return jsonResponse({ error: `Site '${siteId}' not found.` }, 404);
   return jsonResponse(meta);
 }

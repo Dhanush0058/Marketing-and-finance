@@ -24,7 +24,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
   const siteErr = validateSiteId(siteId);
   if (siteErr) return siteErr;
 
-  const data = listMarketingPlans(siteId);
+  const data = await listMarketingPlans(siteId);
   if (!data) return jsonResponse({ error: `Site '${siteId}' not found.` }, 404);
   return jsonResponse(data);
 }
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
     return jsonResponse({ error: "Invalid JSON request body." }, 400);
   }
 
-  const res = createMarketingPlan(
+  const res = await createMarketingPlan(
     siteId,
     body,
     String(body.actor ?? auth.actor ?? "mobile-app")
@@ -71,7 +71,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     return jsonResponse({ error: "Plan 'id' is required for PATCH." }, 400);
   }
 
-  const res = applyPatch(
+  const res = await applyPatch(
     siteId,
     { marketingPlans: { items: [body] } },
     {

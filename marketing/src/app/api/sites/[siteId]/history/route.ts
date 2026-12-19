@@ -24,7 +24,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
   if (!auth.authorized) return auth.response!;
 
   const includeSnapshots = request.nextUrl.searchParams.get("includeSnapshots") === "true";
-  const result = getHistory(siteId, includeSnapshots);
+  const result = await getHistory(siteId, includeSnapshots);
   if (!result) return jsonResponse({ error: `Site '${siteId}' not found.` }, 404);
   return jsonResponse(result);
 }

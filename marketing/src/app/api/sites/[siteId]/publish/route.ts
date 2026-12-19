@@ -29,7 +29,7 @@ export async function POST(request: NextRequest, context: RouteContext) {
   } catch {
     body = {};
   }
-  const res = publishDraft(
+  const res = await publishDraft(
     siteId,
     String(body.actor ?? auth.actor),
     String(body.note ?? body.changeNote ?? "")

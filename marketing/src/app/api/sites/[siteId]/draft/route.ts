@@ -23,6 +23,6 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
   const auth = verifySyncoraAuth(request);
   if (!auth.authorized) return auth.response!;
 
-  const res = discardDraft(siteId);
+  const res = await discardDraft(siteId);
   return jsonResponse(res.body, res.status);
 }
