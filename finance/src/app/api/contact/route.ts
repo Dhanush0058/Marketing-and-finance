@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 
 const contactSubmissionSchema = z.object({
@@ -15,11 +16,9 @@ const contactSubmissionSchema = z.object({
     .max(1500),
 });
 
-const INQUIRIES_FILE = path.join(
-  process.cwd(),
-  "data",
-  "contact-inquiries.json"
-);
+const INQUIRIES_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), "finedge-data", "contact-inquiries.json")
+  : path.join(process.cwd(), "data", "contact-inquiries.json");
 
 export async function POST(request: NextRequest) {
   let body: unknown;

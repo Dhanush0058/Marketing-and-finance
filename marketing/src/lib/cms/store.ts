@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { DEFAULT_SITE_ID } from "./auth";
 import { broadcastSyncEvent } from "./events";
@@ -13,8 +14,10 @@ import type {
   ValidationResult,
 } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const SEED_FILE = path.join(DATA_DIR, "seed.json");
+const SEED_FILE = path.join(process.cwd(), "data", "seed.json");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "growthx-data")
+  : path.join(process.cwd(), "data");
 const STORE_FILE = path.join(DATA_DIR, "store.json");
 const MAX_HISTORY_ENTRIES = 100;
 

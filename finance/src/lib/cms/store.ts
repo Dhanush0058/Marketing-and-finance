@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import crypto from "crypto";
 import {
@@ -10,7 +11,9 @@ import {
 import { DEFAULT_FINEDGE_CONTENT } from "./default-content";
 import { emitCmsUpdate } from "./events";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "finedge-data")
+  : path.join(process.cwd(), "data");
 const STORE_FILE = path.join(DATA_DIR, "finedge-cms.json");
 const MAX_HISTORY_ENTRIES = 50;
 
