@@ -39,6 +39,14 @@ const SAMPLE_PRO_PRICE_PATCH = JSON.stringify(
   2
 );
 
+function notifyLiveWebsiteTabs() {
+  if (typeof BroadcastChannel !== "undefined") {
+    const channel = new BroadcastChannel("finedge-syncora-updates");
+    channel.postMessage({ type: "cms-updated", timestamp: Date.now() });
+    channel.close();
+  }
+}
+
 export default function SyncoraInspectorPage() {
   const [apiKey, setApiKey] = useState(DEMO_API_KEY);
   const [patchJson, setPatchJson] = useState(SAMPLE_PRO_PRICE_PATCH);
@@ -138,6 +146,7 @@ export default function SyncoraInspectorPage() {
               ? `Preview staged (${data.versionId}). Open /?preview=true to inspect.`
               : `Published ${data.versionId}! Changed: ${data.changedPaths.join(", ") || "none"}.`,
         });
+        if (mode === "publish") notifyLiveWebsiteTabs();
         await loadHistory();
       }
     } catch {
@@ -160,6 +169,7 @@ export default function SyncoraInspectorPage() {
       setStatusMsg({ type: "error", text: data.message });
     } else {
       setStatusMsg({ type: "success", text: data.message });
+      notifyLiveWebsiteTabs();
       await loadHistory();
     }
   }
@@ -180,25 +190,26 @@ export default function SyncoraInspectorPage() {
       setStatusMsg({ type: "error", text: data.message });
     } else {
       setStatusMsg({ type: "success", text: data.message });
+      notifyLiveWebsiteTabs();
       await loadHistory();
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#060B18] text-slate-100">
-      <header className="border-b border-white/10 bg-[#0B1120]">
+    <div className="min-h-screen bg-[#FFF8F3] text-slate-900">
+      <header className="border-b border-orange-100 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-100"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to FinEdge
             </Link>
             <div className="flex items-center gap-2">
-              <Layers className="h-5 w-5 text-violet-400" />
-              <h1 className="font-display text-lg font-bold text-white">
+              <Layers className="h-5 w-5 text-orange-600" />
+              <h1 className="font-display text-lg font-bold text-slate-950">
                 Syncora / FounderOS Integration Console
               </h1>
             </div>
@@ -206,14 +217,14 @@ export default function SyncoraInspectorPage() {
 
           <div className="flex items-center gap-3">
             {currentVersion !== null && (
-              <span className="rounded-full border border-violet-400/30 bg-violet-500/15 px-3 py-1 font-mono text-xs text-violet-200">
+              <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 font-mono text-xs font-semibold text-orange-700">
                 siteId: finedge • v{currentVersion}
               </span>
             )}
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-violet-500"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-orange-500"
             >
               View Live Site
               <ExternalLink className="h-3.5 w-3.5" />
@@ -222,7 +233,7 @@ export default function SyncoraInspectorPage() {
               <Link
                 href="/?preview=true"
                 target="_blank"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3.5 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/25"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
               >
                 <Eye className="h-3.5 w-3.5" />
                 View Preview
@@ -237,14 +248,14 @@ export default function SyncoraInspectorPage() {
           <div
             className={`mb-6 flex items-start gap-2.5 rounded-xl border p-4 text-sm ${
               statusMsg.type === "success"
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                : "border-rose-500/30 bg-rose-500/10 text-rose-200"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : "border-rose-200 bg-rose-50 text-rose-800"
             }`}
           >
             {statusMsg.type === "success" ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
             ) : (
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
             )}
             <span>{statusMsg.text}</span>
           </div>
@@ -253,46 +264,47 @@ export default function SyncoraInspectorPage() {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left: API Patch Tester */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="rounded-2xl border border-white/10 bg-[#0F172A] p-6">
+            <div className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-display text-base font-bold text-white">
+                <h2 className="font-display text-base font-bold text-slate-950">
                   1. API Key Authentication
                 </h2>
                 <button
                   type="button"
                   onClick={loadHistory}
-                  className="text-xs font-medium text-violet-300 hover:text-violet-200 cursor-pointer"
+                  className="text-xs font-semibold text-orange-600 hover:text-orange-700 cursor-pointer"
                 >
                   Verify &amp; Refresh
                 </button>
               </div>
               <div className="mt-3 flex items-center gap-2">
-                <KeyRound className="h-4 w-4 text-slate-400 shrink-0" />
+                <KeyRound className="h-4 w-4 text-orange-500 shrink-0" />
                 <input
                   type="text"
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-[#060B18] px-3.5 py-2 font-mono text-xs text-slate-200 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-xl border border-orange-200 bg-[#FFFBF7] px-3.5 py-2 font-mono text-xs text-slate-800 focus:border-orange-500 focus:outline-none"
                   placeholder="Enter Syncora x-api-key"
                 />
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0F172A] p-6">
+            <div className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-display text-base font-bold text-white">
+                  <h2 className="font-display text-base font-bold text-slate-950">
                     2. PATCH /api/sites/finedge/content
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    Validates schema with Zod before publishing or staging preview.
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Validates schema with Zod before publishing or staging
+                    preview. Open FinEdge tabs sync automatically.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setPatchJson(SAMPLE_PRO_PRICE_PATCH)}
-                    className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-white/10 cursor-pointer"
+                    className="rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-100 cursor-pointer"
                   >
                     Demo: ₹999 → ₹1,199
                   </button>
@@ -303,18 +315,18 @@ export default function SyncoraInspectorPage() {
                 rows={11}
                 value={patchJson}
                 onChange={(e) => setPatchJson(e.target.value)}
-                className="mt-4 w-full rounded-xl border border-white/15 bg-[#060B18] p-4 font-mono text-xs leading-relaxed text-violet-100 focus:border-violet-500 focus:outline-none"
+                className="mt-4 w-full rounded-xl border border-orange-200 bg-[#FFFBF7] p-4 font-mono text-xs leading-relaxed text-slate-800 focus:border-orange-500 focus:outline-none"
               />
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#060B18] p-1">
+                <div className="flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50/50 p-1">
                   <button
                     type="button"
                     onClick={() => setMode("publish")}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                       mode === "publish"
-                        ? "bg-violet-600 text-white"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-orange-600 text-white"
+                        : "text-slate-600 hover:text-slate-950"
                     }`}
                   >
                     Publish Immediately
@@ -324,8 +336,8 @@ export default function SyncoraInspectorPage() {
                     onClick={() => setMode("preview")}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                       mode === "preview"
-                        ? "bg-amber-500 text-slate-950"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-amber-500 text-white"
+                        : "text-slate-600 hover:text-slate-950"
                     }`}
                   >
                     Stage Preview
@@ -337,7 +349,7 @@ export default function SyncoraInspectorPage() {
                     <button
                       type="button"
                       onClick={handlePublishPreview}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
                     >
                       <Play className="h-3.5 w-3.5" />
                       Promote Preview
@@ -346,7 +358,7 @@ export default function SyncoraInspectorPage() {
                   <button
                     type="button"
                     onClick={handlePatch}
-                    className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-600/25 hover:bg-violet-500 cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-orange-600/20 hover:bg-orange-500 cursor-pointer"
                   >
                     <Send className="h-3.5 w-3.5" />
                     Apply {mode === "preview" ? "Preview" : "Update"}
@@ -358,12 +370,12 @@ export default function SyncoraInspectorPage() {
 
           {/* Right: Change History & Rollback */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/10 bg-[#0F172A] p-6">
+            <div className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-base font-bold text-white">
+                <h2 className="font-display text-base font-bold text-slate-950">
                   3. Change History &amp; Rollback
                 </h2>
-                <span className="font-mono text-xs text-slate-400">
+                <span className="font-mono text-xs text-slate-500">
                   {loadingHistory ? "Loading..." : `${history.length} entries`}
                 </span>
               </div>
@@ -372,22 +384,22 @@ export default function SyncoraInspectorPage() {
                 {history.map((entry) => (
                   <div
                     key={entry.versionId}
-                    className="rounded-xl border border-white/10 bg-[#060B18] p-4"
+                    className="rounded-xl border border-orange-100 bg-[#FFFBF7] p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-violet-300">
+                        <span className="font-mono text-xs font-bold text-orange-700">
                           {entry.versionId}
                         </span>
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
                             entry.action === "publish"
-                              ? "bg-emerald-500/15 text-emerald-300"
+                              ? "bg-emerald-100 text-emerald-700"
                               : entry.action === "preview"
-                                ? "bg-amber-500/15 text-amber-300"
+                                ? "bg-amber-100 text-amber-800"
                                 : entry.action === "rollback"
-                                  ? "bg-sky-500/15 text-sky-300"
-                                  : "bg-slate-700 text-slate-300"
+                                  ? "bg-sky-100 text-sky-700"
+                                  : "bg-slate-200 text-slate-700"
                           }`}
                         >
                           {entry.action}
@@ -398,7 +410,7 @@ export default function SyncoraInspectorPage() {
                         <button
                           type="button"
                           onClick={() => handleRollback(entry.versionId)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:border-violet-400/40 hover:text-white cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-orange-700 hover:bg-orange-50 cursor-pointer"
                         >
                           <RotateCcw className="h-3 w-3" />
                           Rollback
@@ -406,7 +418,9 @@ export default function SyncoraInspectorPage() {
                       )}
                     </div>
 
-                    <p className="mt-2 text-xs text-slate-200">{entry.summary}</p>
+                    <p className="mt-2 text-xs text-slate-700">
+                      {entry.summary}
+                    </p>
                     <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-500 font-mono">
                       <Clock className="h-3 w-3" />
                       <span>

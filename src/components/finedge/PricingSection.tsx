@@ -60,10 +60,10 @@ export function PricingSection({ pricing }: PricingSectionProps) {
   }
 
   return (
-    <section id="pricing" className="bg-slate-50 py-20 text-slate-900 sm:py-24">
+    <section id="pricing" className="bg-white py-20 text-slate-900 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700">
+          <span className="inline-flex items-center rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700">
             Pricing Plans
           </span>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
@@ -83,8 +83,8 @@ export function PricingSection({ pricing }: PricingSectionProps) {
                 data-plan-id={plan.id}
                 className={`relative flex flex-col justify-between rounded-3xl p-7 transition-all duration-300 ${
                   isHighlighted
-                    ? "bg-[#0B1120] text-white shadow-2xl shadow-violet-950/25 ring-2 ring-violet-500 lg:-translate-y-2"
-                    : "border border-slate-200 bg-white text-slate-900 shadow-sm hover:border-violet-300 hover:shadow-lg"
+                    ? "bg-gradient-to-b from-orange-600 to-orange-700 text-white shadow-2xl shadow-orange-600/25 ring-2 ring-orange-500 lg:-translate-y-2"
+                    : "border border-orange-100 bg-white text-slate-900 shadow-sm hover:border-orange-300 hover:shadow-lg"
                 }`}
               >
                 <div>
@@ -96,12 +96,12 @@ export function PricingSection({ pricing }: PricingSectionProps) {
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
                           isHighlighted
-                            ? "bg-violet-500/20 text-violet-200 ring-1 ring-violet-400/40"
-                            : "bg-slate-100 text-slate-700"
+                            ? "bg-white/20 text-white ring-1 ring-white/30"
+                            : "bg-orange-50 text-orange-700"
                         }`}
                       >
                         {isHighlighted && (
-                          <Sparkles className="h-3 w-3 text-violet-300" />
+                          <Sparkles className="h-3 w-3 text-orange-100" />
                         )}
                         {plan.badge}
                       </span>
@@ -110,20 +110,20 @@ export function PricingSection({ pricing }: PricingSectionProps) {
 
                   <p
                     className={`mt-2.5 text-sm leading-relaxed ${
-                      isHighlighted ? "text-slate-300" : "text-slate-600"
+                      isHighlighted ? "text-orange-50" : "text-slate-600"
                     }`}
                   >
                     {plan.description}
                   </p>
 
-                  <div className="mt-6 flex items-baseline gap-1.5 border-b pb-6 border-current/10">
+                  <div className="mt-6 flex items-baseline gap-1.5 border-b pb-6 border-current/15">
                     <span className="font-mono text-4xl font-extrabold tracking-tight">
                       {pricing.currency}
                       {formatPrice(plan.price)}
                     </span>
                     <span
                       className={`text-sm font-medium ${
-                        isHighlighted ? "text-slate-400" : "text-slate-500"
+                        isHighlighted ? "text-orange-100" : "text-slate-500"
                       }`}
                     >
                       /{plan.period}
@@ -138,14 +138,12 @@ export function PricingSection({ pricing }: PricingSectionProps) {
                       >
                         <Check
                           className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            isHighlighted
-                              ? "text-violet-400"
-                              : "text-violet-600"
+                            isHighlighted ? "text-white" : "text-orange-600"
                           }`}
                         />
                         <span
                           className={
-                            isHighlighted ? "text-slate-200" : "text-slate-700"
+                            isHighlighted ? "text-orange-50" : "text-slate-700"
                           }
                         >
                           {feature}
@@ -160,8 +158,8 @@ export function PricingSection({ pricing }: PricingSectionProps) {
                   onClick={() => setSelectedPlan(plan)}
                   className={`mt-8 w-full rounded-xl px-5 py-3.5 text-sm font-semibold transition cursor-pointer ${
                     isHighlighted
-                      ? "bg-violet-600 text-white shadow-lg shadow-violet-600/30 hover:bg-violet-500"
-                      : "bg-[#0B1120] text-white hover:bg-slate-800"
+                      ? "bg-white text-orange-700 shadow-lg hover:bg-orange-50"
+                      : "bg-orange-600 text-white hover:bg-orange-500"
                   }`}
                 >
                   {plan.ctaText}
@@ -175,42 +173,42 @@ export function PricingSection({ pricing }: PricingSectionProps) {
       {/* Subscription Modal */}
       {selectedPlan && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="subscribe-modal-title"
         >
-          <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#0F172A] p-6 text-white shadow-2xl">
+          <div className="relative w-full max-w-md rounded-2xl border border-orange-200 bg-white p-6 text-slate-900 shadow-2xl">
             <button
               type="button"
               onClick={closeModal}
-              className="absolute top-4 right-4 rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+              className="absolute top-4 right-4 rounded-lg p-1.5 text-slate-400 hover:bg-orange-50 hover:text-orange-700"
               aria-label="Close modal"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <span className="inline-flex items-center rounded-full bg-violet-500/15 px-2.5 py-1 text-xs font-semibold text-violet-300">
+            <span className="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-1 text-xs font-semibold text-orange-700">
               {selectedPlan.name} Plan
             </span>
             <h3
               id="subscribe-modal-title"
-              className="mt-3 font-display text-xl font-bold"
+              className="mt-3 font-display text-xl font-bold text-slate-950"
             >
               Start your {selectedPlan.name} membership
             </h3>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-slate-600">
               Selected rate:{" "}
-              <span className="font-mono font-bold text-white">
+              <span className="font-mono font-bold text-orange-600">
                 {pricing.currency}
                 {formatPrice(selectedPlan.price)}/{selectedPlan.period}
               </span>
             </p>
 
             {submittedMsg ? (
-              <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+              <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                   <p>{submittedMsg}</p>
                 </div>
                 <button
@@ -224,7 +222,7 @@ export function PricingSection({ pricing }: PricingSectionProps) {
             ) : (
               <form onSubmit={handleSubscribe} className="mt-5 space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Full Name
                   </label>
                   <input
@@ -233,11 +231,11 @@ export function PricingSection({ pricing }: PricingSectionProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Aarav Mehta"
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060B18] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300">
+                  <label className="block text-xs font-semibold text-slate-700">
                     Work or Personal Email
                   </label>
                   <input
@@ -246,18 +244,20 @@ export function PricingSection({ pricing }: PricingSectionProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="aarav@company.in"
-                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060B18] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
                   />
                 </div>
                 {errorMsg && (
-                  <p className="text-xs text-rose-400">{errorMsg}</p>
+                  <p className="text-xs text-rose-600">{errorMsg}</p>
                 )}
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-500 disabled:opacity-60 cursor-pointer"
+                  className="w-full rounded-xl bg-orange-600 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-600/25 transition hover:bg-orange-500 disabled:opacity-60 cursor-pointer"
                 >
-                  {submitting ? "Submitting..." : `Confirm ${selectedPlan.name} Plan`}
+                  {submitting
+                    ? "Submitting..."
+                    : `Confirm ${selectedPlan.name} Plan`}
                 </button>
               </form>
             )}

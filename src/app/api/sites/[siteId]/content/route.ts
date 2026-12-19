@@ -18,24 +18,30 @@ export async function GET(request: NextRequest, context: RouteContext) {
     const auth = verifySyncoraAuth(request);
     if (!auth.authorized) return auth.response!;
     const active = await getActiveContent(true);
-    return NextResponse.json({
-      siteId,
-      version: active.version,
-      updatedAt: active.updatedAt,
-      isPreview: active.isPreview,
-      content: active.content,
-    });
+    return NextResponse.json(
+      {
+        siteId,
+        version: active.version,
+        updatedAt: active.updatedAt,
+        isPreview: active.isPreview,
+        content: active.content,
+      },
+      { headers: { "Cache-Control": "no-store, max-age=0" } }
+    );
   }
 
   const published = await getPublishedContent();
-  return NextResponse.json({
-    siteId,
-    version: published.version,
-    updatedAt: published.updatedAt,
-    hasPreview: published.hasPreview,
-    isPreview: false,
-    content: published.content,
-  });
+  return NextResponse.json(
+    {
+      siteId,
+      version: published.version,
+      updatedAt: published.updatedAt,
+      hasPreview: published.hasPreview,
+      isPreview: false,
+      content: published.content,
+    },
+    { headers: { "Cache-Control": "no-store, max-age=0" } }
+  );
 }
 
 export async function PATCH(request: NextRequest, context: RouteContext) {

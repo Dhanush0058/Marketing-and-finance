@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#060B18] text-slate-100 font-sans selection:bg-violet-500/30 selection:text-white">
+      <body className="min-h-screen bg-white text-slate-900 font-sans selection:bg-orange-500/20 selection:text-orange-950">
         {children}
       </body>
     </html>
