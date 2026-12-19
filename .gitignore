@@ -1,7 +1,11 @@
-__pycache__/
-*.py[cod]
-*.tmp
+node_modules/
+.next/
+out/
+build/
 .env
+.env.local
 data/store.json
+*.tmp
+next-env.d.ts
 .DS_Store
 Thumbs.db

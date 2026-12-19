@@ -93,6 +93,55 @@
       }
     ]
   },
+  "marketingPlans": {
+    "eyebrow": "Agency Marketing Plans",
+    "heading": "Active Growth Roadmap & Next Steps",
+    "description": "Live marketing plans created by founders and strategists. Any plan added or updated in the app reflects here immediately.",
+    "items": [
+      {
+        "id": "plan-q1-reels-blitz",
+        "title": "Short-Form Reels & Creator Blitz",
+        "channel": "Social Media & Creators",
+        "status": "Active",
+        "timeline": "Week 1 – Week 4",
+        "objective": "Drive 2.5x organic reach and 1,200+ qualified landing page visits",
+        "owner": "Founder • GrowthX Social Team",
+        "steps": [
+          "Finalize 8 high-hook reel scripts targeting top buyer pain points",
+          "Onboard 5 micro-creators for product unboxing & testimonial drops",
+          "Launch Instagram collab posts and track UTM click-throughs daily"
+        ]
+      },
+      {
+        "id": "plan-paid-retargeting",
+        "title": "Full-Funnel Meta & Google Retargeting",
+        "channel": "Paid Advertising",
+        "status": "In Progress",
+        "timeline": "Week 2 – Week 6",
+        "objective": "Lower cost per acquisition by 25% while scaling daily ad spend",
+        "owner": "Founder • Performance Media",
+        "steps": [
+          "Audit pixel events and set up server-side conversion tracking",
+          "Launch 3 creative variants for warm website visitors (7-day window)",
+          "Shift 30% budget to highest-ROAS lookalike audience"
+        ]
+      },
+      {
+        "id": "plan-seo-authority",
+        "title": "High-Intent SEO & Landing Page Sprint",
+        "channel": "SEO & Content",
+        "status": "Planned",
+        "timeline": "Next Month",
+        "objective": "Rank top-3 for 15 commercial keywords and lift demo bookings",
+        "owner": "Founder • Content & Web",
+        "steps": [
+          "Publish 4 comparison guides targeting high-intent search queries",
+          "Optimize mobile Core Web Vitals and hero conversion copy",
+          "Set up automated email follow-up sequence for new leads"
+        ]
+      }
+    ]
+  },
   "services": {
     "eyebrow": "Marketing Services",
     "heading": "Everything You Need to Win Online",

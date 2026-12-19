@@ -1,4 +1,4 @@
-:root {
+.syncora-shell {
   --bg: #0b0a16;
   --surface: #141226;
   --surface-2: #1d1935;
@@ -11,14 +11,6 @@
   --green: #22c55e;
   --red: #ef4444;
   --radius: 14px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   background:
     radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.25), transparent 36%),
@@ -28,12 +20,12 @@ body {
   min-height: 100vh;
 }
 
-code,
-pre {
+.syncora-shell code,
+.syncora-shell pre {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-code {
+.syncora-shell code {
   background: rgba(124, 58, 237, 0.2);
   color: #e9d5ff;
   padding: 0.12rem 0.42rem;
@@ -161,12 +153,12 @@ code {
   border-color: rgba(34, 197, 94, 0.35);
 }
 
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="number"],
-textarea,
-select {
+.syncora-shell input[type="text"],
+.syncora-shell input[type="email"],
+.syncora-shell input[type="password"],
+.syncora-shell input[type="number"],
+.syncora-shell textarea,
+.syncora-shell select {
   width: 100%;
   background: var(--bg);
   color: var(--text);
@@ -177,18 +169,18 @@ select {
   font-size: 0.9rem;
 }
 
-input:focus,
-textarea:focus,
-select:focus {
+.syncora-shell input:focus,
+.syncora-shell textarea:focus,
+.syncora-shell select:focus {
   outline: none;
   border-color: var(--purple-light);
 }
 
-button,
-.chip-link,
-.btn-primary,
-.btn-orange,
-.btn-ghost {
+.syncora-shell button,
+.syncora-shell .chip-link,
+.syncora-shell .btn-primary,
+.syncora-shell .btn-orange,
+.syncora-shell .btn-ghost {
   font: inherit;
   font-weight: 700;
   font-size: 0.88rem;
@@ -204,9 +196,9 @@ button,
   transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
-button:hover,
-.chip-link:hover,
-.btn-primary:hover {
+.syncora-shell button:hover,
+.syncora-shell .chip-link:hover,
+.syncora-shell .btn-primary:hover {
   transform: translateY(-1px);
 }
 
