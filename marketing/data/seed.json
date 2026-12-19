@@ -1,0 +1,415 @@
+{
+  "siteId": "growthx",
+  "agency": {
+    "name": "GrowthX",
+    "logoMark": "GX",
+    "tagline": "Performance-Driven Digital Marketing Agency",
+    "description": "GrowthX helps ambitious brands scale faster through data-backed campaigns, bold creative strategy, and conversion-focused digital experiences.",
+    "founded": "2021",
+    "footerNote": "Powered by structured content delivery via Syncora.",
+    "copyright": "© 2026 GrowthX Digital Marketing Agency. All rights reserved.",
+    "socialLinks": [
+      { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" },
+      { "id": "instagram", "label": "Instagram", "url": "https://instagram.com" },
+      { "id": "x", "label": "X / Twitter", "url": "https://x.com" },
+      { "id": "youtube", "label": "YouTube", "url": "https://youtube.com" }
+    ]
+  },
+  "navigation": {
+    "links": [
+      { "id": "nav-about", "label": "About", "href": "#about" },
+      { "id": "nav-services", "label": "Services", "href": "#services" },
+      { "id": "nav-packages", "label": "Packages", "href": "#packages" },
+      { "id": "nav-promotions", "label": "Offers", "href": "#promotions" },
+      { "id": "nav-portfolio", "label": "Portfolio", "href": "#portfolio" },
+      { "id": "nav-contact", "label": "Contact", "href": "#contact" }
+    ],
+    "ctaLabel": "Get Started",
+    "ctaHref": "#contact"
+  },
+  "campaignAnnouncements": [
+    {
+      "id": "ann-q4-growth",
+      "badge": "LIVE CAMPAIGN",
+      "message": "Q4 Brand Accelerator is open — get 20% off your first 3 months on the Growth or Premium plan.",
+      "linkText": "Claim Offer",
+      "linkTarget": "#promotions",
+      "active": true
+    }
+  ],
+  "hero": {
+    "badge": "Next-Gen Digital Marketing Agency",
+    "heading": "Grow Your Brand. Reach Your Audience.",
+    "description": "We turn attention into measurable revenue. From full-funnel paid media and SEO to scroll-stopping creative and high-converting websites, GrowthX builds digital engines designed to scale your business.",
+    "primaryCta": {
+      "label": "Explore Our Services",
+      "href": "#services"
+    },
+    "secondaryCta": {
+      "label": "View Packages",
+      "href": "#packages"
+    },
+    "visualCaption": "Average client ROAS across active campaigns",
+    "visualMetric": "4.6x",
+    "visualSubLabel": "Tracked live performance benchmark (demo data)",
+    "stats": [
+      { "id": "stat-clients", "value": "140+", "label": "Brands Scaled" },
+      { "id": "stat-campaigns", "value": "680+", "label": "Campaigns Launched" },
+      { "id": "stat-roi", "value": "3.9x", "label": "Average ROI" },
+      { "id": "stat-retention", "value": "94%", "label": "Client Retention" }
+    ]
+  },
+  "about": {
+    "eyebrow": "About GrowthX",
+    "heading": "Creative Firepower Meets Measurable Strategy",
+    "introduction": "Founded by strategists, media buyers, designers, and engineers, GrowthX partners with startups, D2C brands, and local leaders to cut through digital noise. We don't chase vanity metrics — every reel, ad set, headline, and landing page is built to drive qualified demand and predictable growth.",
+    "missionTitle": "Our Mission",
+    "mission": "To make enterprise-grade digital marketing transparent, agile, and accessible for growing businesses — uniting standout storytelling with real-time performance accountability.",
+    "whyChooseTitle": "Why Choose GrowthX",
+    "reasons": [
+      {
+        "id": "reason-data",
+        "title": "Data-Backed Decisions",
+        "description": "Every campaign is steered by live attribution, conversion cohorts, and weekly A/B testing rather than guesswork.",
+        "icon": "chart"
+      },
+      {
+        "id": "reason-full-funnel",
+        "title": "Full-Funnel Execution",
+        "description": "Seamless alignment across social, search, paid media, content, brand identity, and web engineering under one roof.",
+        "icon": "layers"
+      },
+      {
+        "id": "reason-agile",
+        "title": "Rapid Creative Sprints",
+        "description": "Fresh ad creatives, landing pages, and seasonal promos shipped fast so your brand always stays ahead of trends.",
+        "icon": "bolt"
+      },
+      {
+        "id": "reason-transparent",
+        "title": "Transparent Reporting",
+        "description": "Crystal-clear monthly growth dashboards and direct access to the specialists actually managing your budget.",
+        "icon": "shield"
+      }
+    ]
+  },
+  "marketingPlans": {
+    "eyebrow": "Agency Marketing Plans",
+    "heading": "Active Growth Roadmap & Next Steps",
+    "description": "Live marketing plans created by founders and strategists. Any plan added or updated in the app reflects here immediately.",
+    "items": [
+      {
+        "id": "plan-q1-reels-blitz",
+        "title": "Short-Form Reels & Creator Blitz",
+        "channel": "Social Media & Creators",
+        "status": "Active",
+        "timeline": "Week 1 – Week 4",
+        "objective": "Drive 2.5x organic reach and 1,200+ qualified landing page visits",
+        "owner": "Founder • GrowthX Social Team",
+        "steps": [
+          "Finalize 8 high-hook reel scripts targeting top buyer pain points",
+          "Onboard 5 micro-creators for product unboxing & testimonial drops",
+          "Launch Instagram collab posts and track UTM click-throughs daily"
+        ]
+      },
+      {
+        "id": "plan-paid-retargeting",
+        "title": "Full-Funnel Meta & Google Retargeting",
+        "channel": "Paid Advertising",
+        "status": "In Progress",
+        "timeline": "Week 2 – Week 6",
+        "objective": "Lower cost per acquisition by 25% while scaling daily ad spend",
+        "owner": "Founder • Performance Media",
+        "steps": [
+          "Audit pixel events and set up server-side conversion tracking",
+          "Launch 3 creative variants for warm website visitors (7-day window)",
+          "Shift 30% budget to highest-ROAS lookalike audience"
+        ]
+      },
+      {
+        "id": "plan-seo-authority",
+        "title": "High-Intent SEO & Landing Page Sprint",
+        "channel": "SEO & Content",
+        "status": "Planned",
+        "timeline": "Next Month",
+        "objective": "Rank top-3 for 15 commercial keywords and lift demo bookings",
+        "owner": "Founder • Content & Web",
+        "steps": [
+          "Publish 4 comparison guides targeting high-intent search queries",
+          "Optimize mobile Core Web Vitals and hero conversion copy",
+          "Set up automated email follow-up sequence for new leads"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Marketing Services",
+    "heading": "Everything You Need to Win Online",
+    "description": "Modular growth capabilities engineered to attract the right audience, convert intent into revenue, and build lasting brand equity.",
+    "items": [
+      {
+        "id": "social-media-marketing",
+        "title": "Social Media Marketing",
+        "tag": "Engagement",
+        "icon": "share",
+        "description": "High-impact social calendars, short-form reels, creator collaborations, and active community management across Instagram, LinkedIn, and YouTube.",
+        "features": [
+          "Reels & short-form video scripts",
+          "Monthly content calendar & design",
+          "Community & DM growth management"
+        ]
+      },
+      {
+        "id": "seo",
+        "title": "Search Engine Optimization",
+        "tag": "Organic",
+        "icon": "search",
+        "description": "Compound organic traffic with technical SEO audits, high-intent keyword architecture, on-page optimization, and authoritative link building.",
+        "features": [
+          "Technical & Core Web Vitals audit",
+          "Local & national keyword mapping",
+          "Authority backlink outreach"
+        ]
+      },
+      {
+        "id": "paid-advertising",
+        "title": "Paid Advertising",
+        "tag": "Performance",
+        "icon": "target",
+        "description": "Precision Meta, Google, and YouTube ad campaigns engineered for lower CAC, higher ROAS, and scalable customer acquisition.",
+        "features": [
+          "Meta & Google Search/Shopping ads",
+          "Creative split-testing matrix",
+          "Retargeting & funnel automation"
+        ]
+      },
+      {
+        "id": "content-marketing",
+        "title": "Content Marketing",
+        "tag": "Storytelling",
+        "icon": "pen",
+        "description": "Editorial blogs, conversion copywriting, email nurture flows, and lead magnets that educate prospects and move them toward action.",
+        "features": [
+          "SEO blogs & thought leadership",
+          "Landing page & ad copywriting",
+          "Email newsletters & drip sequences"
+        ]
+      },
+      {
+        "id": "brand-strategy",
+        "title": "Brand Strategy",
+        "tag": "Positioning",
+        "icon": "sparkles",
+        "description": "Distinctive positioning, visual identity systems, messaging playbooks, and launch frameworks that make your business unforgettable.",
+        "features": [
+          "Competitive positioning & voice",
+          "Visual identity & design guidelines",
+          "Go-to-market launch playbooks"
+        ]
+      },
+      {
+        "id": "website-development",
+        "title": "Website Development",
+        "tag": "Conversion",
+        "icon": "code",
+        "description": "Fast, mobile-first agency sites, D2C storefronts, and campaign landing pages built with modern UI and conversion rate optimization.",
+        "features": [
+          "Responsive UI/UX & landing pages",
+          "Speed, analytics & pixel tracking",
+          "API-driven dynamic CMS readiness"
+        ]
+      }
+    ]
+  },
+  "packages": {
+    "eyebrow": "Marketing Packages",
+    "heading": "Transparent Plans Built for Every Stage",
+    "description": "Flexible monthly retainers with zero hidden fees. Upgrade, pause, or tailor deliverables as your brand grows.",
+    "currency": "INR",
+    "currencySymbol": "₹",
+    "billingPeriod": "month",
+    "items": [
+      {
+        "id": "basic",
+        "name": "Basic",
+        "price": 4999,
+        "badge": "Starter",
+        "featured": false,
+        "description": "Ideal for emerging brands and local businesses building a consistent digital presence.",
+        "features": [
+          "12 branded social media posts/month",
+          "2 short-form reels or video edits",
+          "Foundational on-page SEO checklist",
+          "Google Business Profile optimization",
+          "Monthly performance summary report"
+        ],
+        "ctaLabel": "Start Basic Plan"
+      },
+      {
+        "id": "growth",
+        "name": "Growth",
+        "price": 9999,
+        "badge": "Most Popular",
+        "featured": true,
+        "description": "Our flagship package for growing brands ready to accelerate leads, traffic, and sales.",
+        "features": [
+          "20 social media posts + 6 reels/month",
+          "Meta & Google Ads setup & management",
+          "Ongoing keyword SEO & 2 blog articles",
+          "Conversion landing page optimization",
+          "Bi-weekly strategy & growth review call",
+          "Dedicated account strategist"
+        ],
+        "ctaLabel": "Choose Growth Plan"
+      },
+      {
+        "id": "premium",
+        "name": "Premium",
+        "price": 19999,
+        "badge": "Full Scale",
+        "featured": false,
+        "description": "Complete multi-channel marketing squad for ambitious brands scaling aggressively.",
+        "features": [
+          "30 social posts + 12 studio-style reels",
+          "Full-funnel paid media (Meta, Google, YouTube)",
+          "Advanced technical SEO + 4 authority blogs",
+          "Brand strategy & custom creative direction",
+          "Email automation & CRO experimentation",
+          "Weekly analytics dashboard & priority Slack"
+        ],
+        "ctaLabel": "Go Premium"
+      }
+    ]
+  },
+  "promotions": {
+    "eyebrow": "Active Promotions",
+    "heading": "Seasonal Campaigns & Limited Offers",
+    "description": "Take advantage of current GrowthX offers before the campaign window closes.",
+    "items": [
+      {
+        "id": "promo-festive-launch",
+        "title": "Festive Growth Sprint",
+        "subtitle": "Seasonal Campaign",
+        "discountBadge": "20% OFF",
+        "code": "GROWTH20",
+        "description": "Save 20% for your first 3 months on the Growth or Premium package, plus a complimentary ad creative pack worth ₹5,000.",
+        "validUntil": "31 Jan 2027",
+        "theme": "orange",
+        "ctaLabel": "Claim 20% Off",
+        "active": true
+      },
+      {
+        "id": "promo-seo-audit",
+        "title": "Free Brand & SEO Audit",
+        "subtitle": "Featured Offer",
+        "discountBadge": "FREE AUDIT",
+        "code": "AUDITFREE",
+        "description": "Book a 30-minute discovery call and receive a custom 15-point audit covering your website speed, SEO gaps, and ad funnel leaks.",
+        "validUntil": "15 Feb 2027",
+        "theme": "purple",
+        "ctaLabel": "Book Free Audit",
+        "active": true
+      },
+      {
+        "id": "promo-web-bundle",
+        "title": "Landing Page + Ads Bundle",
+        "subtitle": "New Client Deal",
+        "discountBadge": "SAVE ₹4,000",
+        "code": "LAUNCH4K",
+        "description": "Pair a high-converting campaign landing page with your first month of Paid Advertising management and save ₹4,000 instantly.",
+        "validUntil": "28 Feb 2027",
+        "theme": "dark",
+        "ctaLabel": "Unlock Bundle",
+        "active": true
+      }
+    ]
+  },
+  "portfolio": {
+    "eyebrow": "Portfolio & Case Studies",
+    "heading": "Campaigns That Move the Needle",
+    "description": "Explore representative client projects, multi-channel campaigns, and strategic transformations crafted by the GrowthX team.",
+    "demoNotice": "Demo Content Notice: The case studies, brand names, and campaign metrics below are clearly labeled illustrative demo content designed for showcase purposes.",
+    "items": [
+      {
+        "id": "case-velora-skincare",
+        "title": "Festive D2C Launch Campaign",
+        "client": "Velora Botanicals (Demo)",
+        "category": "Paid Ads & Social",
+        "isDemo": true,
+        "accentColor": "purple",
+        "summary": "Full-funnel Instagram Reels and Meta Advantage+ campaign that turned a boutique skincare launch into a sell-out festive drop.",
+        "challenge": "Low brand awareness in a crowded D2C skincare market with high initial acquisition costs.",
+        "strategy": "Combined creator unboxing hooks, UGC testimonials, retargeting carousels, and a speed-optimized mobile product landing page.",
+        "metrics": [
+          { "label": "ROAS", "value": "4.8x" },
+          { "label": "Revenue Lift", "value": "+210%" },
+          { "label": "New Buyers", "value": "3,420" }
+        ],
+        "tags": ["Meta Ads", "Reels", "CRO"]
+      },
+      {
+        "id": "case-urbanbite-cafes",
+        "title": "Hyperlocal SEO & Footfall Engine",
+        "client": "UrbanBite Kitchens (Demo)",
+        "category": "SEO & Local Growth",
+        "isDemo": true,
+        "accentColor": "orange",
+        "summary": "Local search overhaul and Google Maps campaign across 6 city outlets driving consistent weekend dining reservations.",
+        "challenge": "Strong in-store food quality but poor local search visibility compared to national chains.",
+        "strategy": "Rebuilt location landing pages, optimized Google Business Profiles, launched geo-targeted search ads, and automated review collection.",
+        "metrics": [
+          { "label": "Organic Traffic", "value": "+185%" },
+          { "label": "Map Calls", "value": "2.7x" },
+          { "label": "Top-3 Rankings", "value": "28 Keywords" }
+        ],
+        "tags": ["Local SEO", "Google Maps", "Content"]
+      },
+      {
+        "id": "case-novapay-fintech",
+        "title": "B2B Brand Refresh & Lead Funnel",
+        "client": "NovaLedger Cloud (Demo)",
+        "category": "Brand & Web",
+        "isDemo": true,
+        "accentColor": "purple",
+        "summary": "Modern visual identity, SaaS positioning refresh, and conversion-focused marketing website for a B2B accounting startup.",
+        "challenge": "Outdated visual brand and a confusing product website resulting in low demo-booking rates.",
+        "strategy": "Crafted bold purple-dark design language, simplified value propositions, built modular API-ready pages, and ran LinkedIn thought leadership.",
+        "metrics": [
+          { "label": "Demo Rate", "value": "+142%" },
+          { "label": "Cost / Lead", "value": "-38%" },
+          { "label": "Page Speed", "value": "98 / 100" }
+        ],
+        "tags": ["Brand Strategy", "Website", "LinkedIn Ads"]
+      },
+      {
+        "id": "case-fitpulse-app",
+        "title": "Creator-Led Content & Retention",
+        "client": "FitPulse Studios (Demo)",
+        "category": "Content & Social",
+        "isDemo": true,
+        "accentColor": "orange",
+        "summary": "90-day short-form content engine and email onboarding sequence driving trial-to-paid membership conversions.",
+        "challenge": "High social impressions that failed to convert into recurring studio memberships.",
+        "strategy": "Introduced structured hook-value-CTA video formats, challenge-based community campaigns, and automated 7-day email nurture flows.",
+        "metrics": [
+          { "label": "Trial Signups", "value": "1,950" },
+          { "label": "Video Reach", "value": "1.2M" },
+          { "label": "Email Open Rate", "value": "46%" }
+        ],
+        "tags": ["Content Marketing", "Email Flows", "Instagram"]
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact Us",
+    "heading": "Ready to Accelerate Your Growth?",
+    "description": "Tell us about your brand, goals, and timeline. Our strategy team responds within one business day with actionable next steps.",
+    "email": "hello@growthxagency.in",
+    "phone": "+91 98765 43210",
+    "address": "4th Floor, Spark Tower, HITEC City, Hyderabad, Telangana 500081",
+    "officeHours": "Mon – Sat, 9:30 AM – 6:30 PM IST",
+    "formTitle": "Send a Project Inquiry",
+    "formSubtitle": "Select a package or share what you want to achieve.",
+    "submitLabel": "Request Free Strategy Call"
+  }
+}
